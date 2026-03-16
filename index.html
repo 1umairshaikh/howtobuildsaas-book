@@ -1,0 +1,1755 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The SaaS Secrets Nobody Tells You — by Umair Shaikh</title>
+    <meta name="description"
+        content="Avoid costly mistakes. Build SaaS that works. The practical guide by Umair Shaikh — get your copy for just $19.99." />
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,500&display=swap"
+        rel="stylesheet" />
+
+    <!-- React 18 CDN -->
+    <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/dodopayments-checkout@latest/dist/index.js"></script>
+
+    <style>
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --accent: #2563eb;
+            --accent-dark: #1d4ed8;
+            --accent-light: #dbeafe;
+            --accent-bg: #eff6ff;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --text: #1f2937;
+            --text-secondary: #64748b;
+            --bg: #ffffff;
+            --bg-soft: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --dark: #f8fafc;
+            --dark-card: #0f172a;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --bg: #020617;
+            --bg-soft: #0f172a;
+            --border: #1e293b;
+            --accent-light: rgba(37, 99, 235, 0.2);
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 90px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Highlight text */
+        .text-accent {
+            color: var(--accent);
+        }
+
+        .bg-accent {
+            background: var(--accent);
+        }
+
+        .highlight {
+            background: linear-gradient(120deg, var(--accent-light) 0%, var(--accent-light) 100%);
+            background-repeat: no-repeat;
+            background-size: 100% 35%;
+            background-position: 0 88%;
+            font-weight: 700;
+        }
+
+        /* Price badge */
+        .price-badge {
+            background: #2563eb;
+            /* Solid, modern blue for light mode */
+            color: white;
+            width: 105px;
+            height: 105px;
+            padding: 0;
+            border-radius: 50%;
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            position: absolute;
+            top: -15px;
+            right: -20px;
+            z-index: 10;
+            transform: rotate(6deg);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 2px;
+            transition: transform 0.3s ease;
+        }
+
+        .price-badge:hover {
+            transform: rotate(0deg) scale(1.05);
+        }
+
+        body.dark-mode .price-badge {
+            background: rgba(30, 64, 175, 0.4);
+            /* Deeper, frosted blue for dark mode */
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(37, 99, 235, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+        }
+
+        .price-badge-title {
+            font-size: 0.55rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            font-weight: 700;
+            opacity: 0.85;
+            text-align: center;
+            line-height: 1.2;
+            padding: 0 0.5rem;
+        }
+
+        .price-badge-amount {
+            font-size: 1.35rem;
+            font-weight: 900;
+            line-height: 1;
+            letter-spacing: -0.02em;
+        }
+
+        /* CTA Button */
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 1.1rem 2.4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3),
+                inset 0 1px 1px rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg,
+                    transparent,
+                    rgba(255, 255, 255, 0.1),
+                    transparent);
+            transform: rotate(45deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            transform: translateY(-3px) scale(1.02);
+            box-shadow: 0 10px 30px rgba(37, 99, 235, 0.4),
+                inset 0 1px 1px rgba(255, 255, 255, 0.3);
+        }
+
+        .btn-primary:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96) translateY(-1px);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.6);
+        }
+
+        .btn-text {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 700;
+            cursor: pointer;
+            border: 1px solid transparent;
+            background: transparent;
+            font-size: 0.95rem;
+            font-family: inherit;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            padding: 0.8rem 1.4rem;
+            border-radius: 12px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .btn-text:hover {
+            background: rgba(var(--bg-rgb), 0.5);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border-color: var(--border);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+        }
+
+        /* Section container */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        /* Dark card section */
+        .dark-section {
+            background: var(--dark);
+            color: white;
+            border-radius: 1.5rem;
+            padding: 4rem 3rem;
+            transition: all 0.3s ease;
+        }
+
+        body.dark-mode .dark-section {
+            background: #0f172a;
+            border: 1px solid var(--border);
+        }
+
+        /* Pillar Cards */
+        .pillar-card {
+            background: var(--bg);
+            border: 2px solid var(--border);
+            border-radius: 1.5rem;
+            padding: 3rem 2.5rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+            perspective: 1000px;
+            transform-style: preserve-3d;
+        }
+
+        body.dark-mode .pillar-card {
+            background: rgba(30, 41, 59, 0.4);
+            border: 2px solid rgba(255, 255, 255, 0.18);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        .pillar-card:hover {
+            transform: translateY(-12px) scale(1.03) rotateX(2deg) rotateY(1deg);
+            box-shadow: 0 30px 60px rgba(37, 99, 235, 0.15), 0 0 0 1px rgba(37, 99, 235, 0.4);
+            border-color: rgba(37, 99, 235, 0.5);
+        }
+
+        body.dark-mode .pillar-card:hover {
+            border-color: #3b82f6;
+            /* Vibrant blue for dark mode hover */
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
+                0 0 20px rgba(59, 130, 246, 0.4),
+                inset 0 0 0 1px rgba(59, 130, 246, 0.3);
+        }
+
+        .pillar-icon-wrapper {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(37, 99, 235, 0.08);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem auto;
+            font-size: 2.2rem;
+            position: relative;
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        body.dark-mode .pillar-icon-wrapper {
+            background: rgba(37, 99, 235, 0.15);
+        }
+
+        .pillar-icon-wrapper::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .pillar-card:hover .pillar-icon-wrapper {
+            background: rgba(37, 99, 235, 0.15);
+        }
+
+        .pillar-card:hover .pillar-icon-wrapper::after {
+            opacity: 1;
+        }
+
+        /* Chapter item */
+        .chapter-item {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid var(--border);
+            font-size: 1.05rem;
+        }
+
+        .chapter-item:last-child {
+            border-bottom: none;
+        }
+
+        .chapter-num {
+            color: var(--accent);
+            font-weight: 800;
+            font-size: 0.8rem;
+            min-width: 28px;
+        }
+
+        /* Who is this for cards */
+        .for-card {
+            border: 1px solid var(--border);
+            border-radius: 1rem;
+            padding: 2.5rem;
+        }
+
+        .for-card li {
+            list-style: none;
+            padding: 0.6rem 0;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            font-size: 1.02rem;
+            color: var(--text);
+        }
+
+        .for-card li .icon {
+            flex-shrink: 0;
+            margin-top: 3px;
+        }
+
+        /* FAQ */
+        .faq-item {
+            border-bottom: 1px solid var(--border);
+        }
+
+        .faq-question {
+            width: 100%;
+            background: none;
+            border: none;
+            padding: 1.25rem 0;
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: inherit;
+            text-align: left;
+        }
+
+        .faq-question:hover {
+            color: var(--accent);
+        }
+
+        .faq-question .chapter-title {
+            transition: transform 0.3s ease, color 0.3s ease;
+            transform-origin: left center;
+        }
+
+        .faq-question:hover .chapter-title {
+            transform: scale(1.03);
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+        }
+
+        .faq-answer.open {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer-inner {
+            min-height: 0;
+            padding-bottom: 0;
+            transition: padding-bottom 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .faq-answer.open .faq-answer-inner {
+            padding-bottom: 1.25rem;
+        }
+
+        .faq-answer p {
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Footer */
+        footer {
+            padding: 3rem 1.5rem;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 0.85rem;
+        }
+
+        footer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            margin: 0 0.75rem;
+        }
+
+        footer a:hover {
+            color: var(--accent);
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            padding: 0.85rem 1.5rem;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            background: transparent;
+        }
+
+        .navbar.scrolled {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+            padding: 0.35rem 1.5rem;
+        }
+
+        body.dark-mode .navbar.scrolled {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .navbar-inner {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 58px;
+            transition: height 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .navbar.scrolled .navbar-inner {
+            height: 48px;
+        }
+
+        .navbar-brand {
+            font-weight: 900;
+            font-size: 1.4rem;
+            color: var(--dark);
+            text-decoration: none;
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: baseline;
+            gap: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-brand:hover {
+            transform: scale(1.05);
+            color: var(--accent);
+        }
+
+        .navbar-author {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            white-space: nowrap;
+            transition: all 0.3s ease;
+        }
+
+        .navbar-links {
+            display: flex;
+            align-items: center;
+            gap: 1.75rem;
+        }
+
+        .navbar-links a {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .navbar-links a:hover {
+            color: var(--dark);
+            transform: scale(1.05);
+        }
+
+        .footer-social {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .footer-social:hover {
+            color: var(--accent);
+            transform: scale(1.1);
+            filter: drop-shadow(0 0 8px rgba(37, 99, 235, 0.3));
+        }
+
+        .navbar-buy {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white !important;
+            font-weight: 700;
+            font-size: 0.85rem;
+            padding: 0.6rem 1.4rem;
+            border-radius: 12px;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .navbar-buy::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            transition: 0.8s;
+            pointer-events: none;
+        }
+
+        .navbar-buy:hover {
+            background: linear-gradient(135deg, #3b82f6 0%, #1d4ed8 100%);
+            color: white !important;
+            transform: translateY(-2px) scale(1.04);
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.35);
+        }
+
+        .navbar-buy:hover::after {
+            left: 100%;
+            top: 100%;
+        }
+
+        .navbar-buy:active {
+            transform: scale(0.94);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.5);
+        }
+
+        /* Hamburger button */
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            cursor: pointer;
+            color: var(--text);
+            padding: 4px;
+        }
+
+        .hamburger svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        /* Mobile menu drawer */
+        .mobile-menu {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 99;
+            background: var(--bg);
+            padding: 5.5rem 1.5rem 2rem;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+            transform: translateY(-100%);
+            transition: transform 0.35s ease;
+        }
+
+        .mobile-menu.open {
+            transform: translateY(0);
+        }
+
+        body.dark-mode .mobile-menu {
+            background: #0f172a;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .mobile-menu a {
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--text);
+            text-decoration: none;
+            padding: 0.75rem 0;
+            width: 100%;
+            text-align: center;
+            border-bottom: 1px solid var(--border);
+            transition: color 0.2s;
+        }
+
+        .mobile-menu a:last-of-type {
+            border-bottom: none;
+        }
+
+        .mobile-menu a:hover {
+            color: var(--accent);
+        }
+
+        .mobile-menu .mobile-actions {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            width: 100%;
+        }
+
+        .mobile-menu .mobile-actions .navbar-buy {
+            width: 100%;
+            text-align: center;
+            justify-content: center;
+            font-size: 1rem;
+            padding: 0.85rem 1.5rem;
+        }
+
+        /* Mobile navbar right section (theme toggle + hamburger) */
+        .navbar-mobile-right {
+            display: none;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        @media (max-width: 640px) {
+            .navbar-links {
+                display: none;
+            }
+
+            .navbar-mobile-right {
+                display: flex;
+            }
+
+            .navbar-mobile-right .hamburger {
+                display: flex;
+                align-items: center;
+            }
+
+            .mobile-menu {
+                display: flex;
+            }
+
+            /* Navbar Brand Mobile */
+            .navbar-brand {
+                flex-direction: column;
+                gap: 2px;
+                font-size: 1.15rem;
+                line-height: 1.2;
+                align-items: flex-start;
+            }
+
+            .navbar-author {
+                font-size: 0.7rem;
+            }
+
+            /* Hero Mobile */
+            .hero-grid {
+                flex-direction: column-reverse;
+                gap: 3rem !important;
+                text-align: center;
+            }
+
+            .hero-title {
+                font-size: 2.1rem !important;
+                margin-bottom: 1rem !important;
+            }
+
+            .hero-subtitle {
+                font-size: 1.05rem !important;
+                margin-bottom: 2rem !important;
+                max-width: 100% !important;
+            }
+
+            .cta-row {
+                justify-content: center;
+            }
+        }
+
+        /* Hero Text Styles */
+        .hero-title {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1.15;
+            letter-spacing: -0.02em;
+            margin-bottom: 1.5rem;
+            color: var(--dark);
+        }
+
+        .hero-subtitle {
+            font-size: 1.15rem;
+            color: var(--text-secondary);
+            margin-bottom: 2.5rem;
+            max-width: 540px;
+            line-height: 1.7;
+        }
+
+        .theme-toggle {
+            background: rgba(var(--bg-rgb), 0.5);
+            color: var(--text);
+            border: 1px solid var(--border);
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .theme-toggle:hover {
+            border-color: var(--text);
+            background: var(--bg);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .theme-toggle:active {
+            transform: scale(0.92);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.8);
+            border-color: rgba(255, 255, 255, 0.9);
+        }
+
+        body.dark-mode .theme-toggle:active {
+            box-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+        }
+
+        .theme-toggle svg {
+            width: 20px;
+            height: 20px;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(24px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .anim {
+            animation: fadeInUp 0.7s ease forwards;
+        }
+
+        .anim-d1 {
+            animation-delay: 0.1s;
+        }
+
+        .anim-d2 {
+            animation-delay: 0.2s;
+        }
+
+        .anim-d3 {
+            animation-delay: 0.3s;
+        }
+
+        .anim-d4 {
+            animation-delay: 0.4s;
+        }
+
+        /* Sparks */
+        .sparks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .spark {
+            position: absolute;
+            background: var(--accent);
+            border-radius: 50%;
+            opacity: 0.3;
+            filter: blur(2px);
+            animation: pulse-glow 3s infinite alternate ease-in-out;
+        }
+
+        @keyframes pulse-glow {
+            0% {
+                transform: scale(1);
+                opacity: 0.2;
+            }
+
+            100% {
+                transform: scale(1.5);
+                opacity: 0.5;
+            }
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(0px) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-15px) rotate(2deg);
+            }
+
+            100% {
+                transform: translateY(0px) rotate(0deg);
+            }
+        }
+
+        .animate-float {
+            animation: float 6s infinite ease-in-out;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-grid {
+                flex-direction: column-reverse !important;
+                text-align: center;
+            }
+
+            .hero-grid .hero-text {
+                text-align: center;
+            }
+
+            .hero-grid .hero-text h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero-grid .hero-text .cta-row {
+                justify-content: center;
+            }
+
+            .dark-section {
+                padding: 2.5rem 1.5rem;
+            }
+
+            .pillars-grid {
+                flex-direction: column !important;
+            }
+
+            .for-grid {
+                grid-template-columns: 1fr !important;
+            }
+
+            .price-badge {
+                font-size: 0.95rem;
+                padding: 0.5rem 1.1rem;
+                top: -10px;
+                right: -8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="root"></div>
+
+    <svg style="position: absolute; width: 0; height: 0;" aria-hidden="true" focusable="false">
+        <filter id="remove-white-background" color-interpolation-filters="sRGB">
+            <feColorMatrix type="matrix" values="
+          1 0 0 0 0
+          0 1 0 0 0
+          0 0 1 0 0
+          -1 -1 -1 1 2" />
+        </filter>
+    </svg>
+
+    <script type="text/babel">
+        const { useState, useEffect, useRef } = React;
+
+        /* ──────── Intersection observer hook ──────── */
+        function useInView(threshold = 0.15) {
+            const ref = useRef(null);
+            const [isVisible, setVisible] = useState(false);
+            useEffect(() => {
+                const obs = new IntersectionObserver(([e]) => { if (e.isIntersecting) setVisible(true); }, { threshold });
+                if (ref.current) obs.observe(ref.current);
+                return () => obs.disconnect();
+            }, []);
+            return [ref, isVisible];
+        }
+
+        /* ──────── Spark Background ──────── */
+        function SparkBackground() {
+            const sparks = Array.from({ length: 20 }).map((_, i) => ({
+                id: i,
+                size: Math.random() * 6 + 4,
+                top: Math.random() * 100 + '%',
+                left: Math.random() * 100 + '%',
+                delay: Math.random() * 5 + 's',
+                duration: Math.random() * 4 + 3 + 's'
+            }));
+
+            return (
+                <div className="sparks-container">
+                    {sparks.map(s => (
+                        <div key={s.id} className="spark" style={{
+                            width: s.size + 'px',
+                            height: s.size + 'px',
+                            top: s.top,
+                            left: s.left,
+                            animationDelay: s.delay,
+                            animationDuration: s.duration
+                        }} />
+                    ))}
+                </div>
+            );
+        }
+
+        /* ──────── Theme Toggle ──────── */
+        function ThemeToggle({ theme, toggleTheme }) {
+            return (
+                <button
+                    className="theme-toggle"
+                    onClick={toggleTheme}
+                    aria-label="Toggle theme"
+                    title={theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode'}
+                >
+                    {theme === 'light' ? (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+                        </svg>
+                    ) : (
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                            <circle cx="12" cy="12" r="5" />
+                            <line x1="12" y1="1" x2="12" y2="3" />
+                            <line x1="12" y1="21" x2="12" y2="23" />
+                            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                            <line x1="1" y1="12" x2="3" y2="12" />
+                            <line x1="21" y1="12" x2="23" y2="12" />
+                            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                        </svg>
+                    )}
+                </button>
+            );
+        }
+
+        /* ──────── Navbar ──────── */
+        function Navbar({ theme, toggleTheme }) {
+            const [scrolled, setScrolled] = useState(false);
+            const [menuOpen, setMenuOpen] = useState(false);
+
+            useEffect(() => {
+                const onScroll = () => setScrolled(window.scrollY > 20);
+                window.addEventListener('scroll', onScroll);
+                return () => window.removeEventListener('scroll', onScroll);
+            }, []);
+
+            const closeMenu = () => setMenuOpen(false);
+
+            const handleBuy = (e) => {
+                e.preventDefault();
+                closeMenu();
+                DodoPaymentsCheckout.DodoPayments.Checkout.open({
+                    checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID'
+                });
+            };
+
+            return (
+                <>
+                    <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
+                        <div className="navbar-inner">
+                            <a href="#home" className="navbar-brand">
+                                The SaaS Secrets Nobody Tells You
+                                <span className="navbar-author">by Umair Shaikh</span>
+                            </a>
+                            <div className="navbar-links">
+                                <a href="#home">Home</a>
+                                <a href="#about">About</a>
+                                <a href="#contents">Contents</a>
+                                <a href="#faq">FAQ</a>
+                                <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+                                <a href="#buy" className="navbar-buy" onClick={handleBuy}>Buy Now</a>
+                            </div>
+                            {/* Mobile: theme toggle + hamburger side by side */}
+                            <div className="navbar-mobile-right">
+                                <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+                                <button className="hamburger" onClick={() => setMenuOpen(!menuOpen)} aria-label="Toggle menu">
+                                    {menuOpen ? (
+                                        <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" /></svg>
+                                    ) : (
+                                        <svg fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+                                    )}
+                                </button>
+                            </div>
+                        </div>
+                    </nav>
+
+                    {/* Mobile menu drawer */}
+                    <div className={`mobile-menu ${menuOpen ? 'open' : ''}`}>
+                        <a href="#home" onClick={closeMenu}>Home</a>
+                        <a href="#about" onClick={closeMenu}>About</a>
+                        <a href="#contents" onClick={closeMenu}>Contents</a>
+                        <a href="#faq" onClick={closeMenu}>FAQ</a>
+                        <div className="mobile-actions">
+                            <a href="#buy" className="navbar-buy" onClick={handleBuy}>Buy Now</a>
+                        </div>
+                    </div>
+                </>
+            );
+        }
+
+        /* ──────── Hero ──────── */
+        function Hero({ theme }) {
+            return (
+                <section id="home" style={{ padding: '6.5rem 0 4rem' }}>
+                    <div className="container" style={{ maxWidth: '1200px' }}>
+                        <div className="hero-grid" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6rem' }}>
+                            {/* Text */}
+                            <div className="hero-text" style={{ flex: 1 }}>
+                                <h1 className="hero-title">
+                                    A clear guide for first-time founders who want to <span className="highlight">avoid costly mistakes</span> and build SaaS products people actually use.
+                                </h1>
+                                <p className="hero-subtitle">
+                                    Avoid the mistakes that quietly kill most SaaS products.<br />
+                                    Learn how real founders validate, position, and grow products that people actually need.
+                                </p>
+
+                                <div className="cta-row" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
+                                    <a
+                                        href="#buy"
+                                        className="btn-primary"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            DodoPaymentsCheckout.DodoPayments.Checkout.open({
+                                                checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
+                                            });
+                                        }}
+                                    >
+                                        <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                                        Get The Ebook
+                                    </a>
+                                    <a href="#contents" className="btn-text">See What's Inside ↓</a>
+                                </div>
+                            </div>
+
+                            {/* Book cover */}
+                            <div style={{ position: 'relative', flexShrink: 0 }}>
+                                <div className="animate-float" style={{ position: 'relative' }}>
+                                    <div className="price-badge">
+                                        <span className="price-badge-title">Early Reader Price</span>
+                                        <span className="price-badge-amount">$19.99</span>
+                                    </div>
+                                    <img
+                                        src="./Cover-Page.png"
+                                        alt="The SaaS Secrets Nobody Tells You — Book Cover"
+                                        style={{
+                                            width: '520px',
+                                            maxWidth: '100%',
+                                            borderRadius: '12px',
+                                            boxShadow: theme === 'dark'
+                                                ? '0 8px 32px rgba(0,0,0,0.5)'
+                                                : '0 8px 32px rgba(0,0,0,0.12)'
+                                        }}
+                                    />
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        /* ──────── Story / Problem section ──────── */
+        function Story() {
+            const [ref, isVisible] = useInView();
+            return (
+                <section id="about" ref={ref} style={{ padding: '4rem 0' }}>
+                    <div className="container" style={{ maxWidth: '700px' }}>
+                        <div className={isVisible ? 'anim' : ''} style={{ opacity: isVisible ? 1 : 0 }}>
+                            <h2 style={{
+                                fontSize: '1.85rem',
+                                fontWeight: 800,
+                                lineHeight: 1.3,
+                                marginBottom: '1.5rem',
+                                color: 'var(--dark)'
+                            }}>
+                                "I built a SaaS that didn't work."
+                            </h2>
+
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                Hi, I'm <strong style={{ color: 'var(--dark)' }}>Umair Shaikh</strong>. A while ago, I tried building my first SaaS. Like most first-time founders, I was excited and motivated. I watched videos, read threads, followed advice, and kept building. From the outside, it looked like progress.
+                            </p>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                But something was off.
+                            </p>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                Users tried the product but didn't stay. Growth never really started. Eventually I had to admit something uncomfortable: <strong style={{ color: 'var(--dark)' }}>I didn't actually understand why it wasn't working.</strong>
+                            </p>
+
+                            <h3 style={{
+                                fontSize: '1.35rem',
+                                fontWeight: 800,
+                                marginTop: '2.5rem',
+                                marginBottom: '1rem',
+                                color: 'var(--dark)'
+                            }}>
+                                I was doing everything that sounded right.
+                            </h3>
+                            <ul style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', paddingLeft: '1.5rem', lineHeight: '1.8' }}>
+                                <li>Build more features.</li>
+                                <li>Launch faster.</li>
+                                <li>Validate your idea.</li>
+                                <li>Talk to users.</li>
+                            </ul>
+
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                But every piece of advice seemed to point in a different direction. The more I tried to follow everything, the more confusing it became. I was busy all the time, yet I wasn't sure if I was moving in the right direction.
+                            </p>
+
+                            <h3 style={{
+                                fontSize: '1.35rem',
+                                fontWeight: 800,
+                                marginTop: '2.5rem',
+                                marginBottom: '1rem',
+                                color: 'var(--dark)'
+                            }}>
+                                At some point I realized something important.
+                            </h3>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                <strong style={{ color: 'var(--dark)' }}>The problem wasn't effort.<br />The problem was clarity.</strong>
+                            </p>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                So before jumping into another idea, I decided to pause and understand what I had missed.
+                            </p>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                Instead of building again, I started talking to other founders. People who had built SaaS products, failed, succeeded, or were still figuring things out. I asked them simple questions about what they misunderstood early and what they would do differently if they started again.
+                            </p>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                What surprised me was how similar their answers were. Different products. Different markets. But the same patterns kept appearing.
+                            </p>
+
+                            <ul style={{ color: 'var(--text-secondary)', marginBottom: '1.5rem', paddingLeft: '1.5rem', lineHeight: '1.8' }}>
+                                <li>Founders confusing interest with real demand.</li>
+                                <li>Founders building too much before anyone actually cared.</li>
+                                <li>Founders avoiding distribution because it felt uncomfortable.</li>
+                            </ul>
+
+                            <p style={{ marginBottom: '1.25rem', fontSize: '1.15rem', fontWeight: '600', color: 'var(--dark)' }}>
+                                <span className="highlight">This book is the result of those patterns and conversations.</span>
+                            </p>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
+                                In many ways, it's the book I wish I had before building my first SaaS.
+                            </p>
+
+                            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
+                                <a
+                                    href="#buy"
+                                    className="btn-primary"
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        DodoPaymentsCheckout.DodoPayments.Checkout.open({
+                                            checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
+                                        });
+                                    }}
+                                >
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                                    Get The Ebook
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        /* ──────── 3 Pillars (dark card) ──────── */
+        function Pillars() {
+            const [ref, isVisible] = useInView();
+            const items = [
+                {
+                    icon: '🔍',
+                    title: 'Build With Clarity',
+                    desc: 'Stop guessing what works. Learn how to validate ideas properly, recognize real demand, and avoid the thinking traps that cause many SaaS products to fail before they ever find users.',
+                },
+                {
+                    icon: '🎯',
+                    title: 'Understand What Actually Matters',
+                    desc: 'Focus on the decisions that truly shape early SaaS success. Learn the patterns behind positioning, simplicity, pricing, and retention so you spend less time building blindly and more time building what users actually need.',
+                },
+                {
+                    icon: '🛡️',
+                    title: 'Avoid Costly Founder Mistakes',
+                    desc: 'Most SaaS failures don’t happen because founders lack effort. They happen because founders misread signals, overbuild too early, and avoid uncomfortable but necessary work like distribution and user conversations. This book helps you recognize those mistakes before they cost you months of effort.',
+                },
+            ];
+
+            return (
+                <section ref={ref} style={{ padding: '4rem 0 6rem' }}>
+                    <div className={`container ${isVisible ? 'anim' : ''}`} style={{ opacity: isVisible ? 1 : 0, maxWidth: '1200px' }}>
+                        <div className="pillars-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem' }}>
+                            {items.map((item, i) => (
+                                <div key={i} className="pillar-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
+                                    <div className="pillar-icon-wrapper">{item.icon}</div>
+                                    <h3 style={{
+                                        fontSize: '1.25rem',
+                                        fontWeight: 800,
+                                        marginBottom: '1rem',
+                                        color: 'var(--text)',
+                                    }}>{item.title}</h3>
+                                    <p style={{
+                                        fontSize: '1.05rem',
+                                        color: 'var(--text-secondary)',
+                                        lineHeight: 1.7
+                                    }}>{item.desc}</p>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        /* ──────── Table of Contents ──────── */
+        function TableOfContents() {
+            const [ref, isVisible] = useInView();
+            const [openIdx, setOpenIdx] = useState(null);
+
+            const chapters = [
+                {
+                    title: "SaaS Is Not About Code",
+                    points: [
+                        "Why technical skill is overrated early",
+                        "What actually matters in the first 90 days",
+                        "How non-technical founders quietly win",
+                        "The illusion of \"building progress\""
+                    ]
+                },
+                {
+                    title: "Why Most Ideas Feel Good but Die",
+                    points: [
+                        "Interest vs. demand",
+                        "Why validation is misunderstood",
+                        "The fake signals founders trust"
+                    ]
+                },
+                {
+                    title: "Early Traction Lies",
+                    points: [
+                        "Why your first users mislead you",
+                        "Curiosity vs. commitment",
+                        "What real traction looks like"
+                    ]
+                },
+                {
+                    title: "Building Before Anyone Cares",
+                    points: [
+                        "Why founders overbuild",
+                        "The emotional reasons behind it",
+                        "The cost of delayed feedback",
+                        "When features become avoidance"
+                    ]
+                },
+                {
+                    title: "Distribution Is Avoided, Not Hard",
+                    points: [
+                        "Why founders secretly hate distribution",
+                        "Selling vs. self-image",
+                        "Comfort zones that kill growth",
+                        "Why \"I'll do it later\" never works",
+                        "Distribution as a daily habit"
+                    ]
+                },
+                {
+                    title: "Churn Is Not a Feature Problem",
+                    points: [
+                        "Why users leave silently",
+                        "Optional products vs. necessary products",
+                        "Retention psychology"
+                    ]
+                },
+                {
+                    title: "Positioning Is Everything",
+                    points: [
+                        "Being different vs. being clear",
+                        "Competing against habits, not tools",
+                        "The one-sentence clarity test"
+                    ]
+                },
+                {
+                    title: "Simplicity Wins Markets",
+                    points: [
+                        "Decision fatigue explained",
+                        "UX as psychology",
+                        "Why fewer features convert more",
+                        "The cost of over-choice",
+                        "Making progress feel inevitable"
+                    ]
+                },
+                {
+                    title: "Pricing Is Confidence",
+                    points: [
+                        "Why cheap is dangerous",
+                        "Pricing as a signal, not math",
+                        "The fear behind underpricing"
+                    ]
+                },
+                {
+                    title: "The Emotional Cost of Building",
+                    points: [
+                        "Burnout nobody talks about",
+                        "Comparison traps",
+                        "The loneliness of uncertainty",
+                        "When motivation disappears"
+                    ]
+                },
+                {
+                    title: "Ego vs Progress",
+                    points: [
+                        "Defensiveness disguised as confidence",
+                        "Ignoring signals",
+                        "Learning to listen",
+                        "Detaching identity from the product",
+                        "Growth starts with humility"
+                    ]
+                },
+                {
+                    title: "Playing the Long Game",
+                    points: [
+                        "Compounding effort",
+                        "Why consistency beats intensity",
+                        "How real success actually feels",
+                        "When patience becomes an advantage"
+                    ]
+                },
+                {
+                    title: "Strategies That Work in Any Market",
+                    points: [
+                        "Patterns that repeat across SaaS",
+                        "What never changes, even as tools do",
+                        "How to think instead of copying"
+                    ]
+                },
+                {
+                    title: "Final Note",
+                    points: [
+                        "What To Do After You Finish This Book"
+                    ]
+                }
+            ];
+
+            return (
+                <section ref={ref} id="contents" style={{ padding: '4rem 0' }}>
+                    <div className="container" style={{ maxWidth: '700px' }}>
+                        <div className={isVisible ? 'anim' : ''} style={{ opacity: isVisible ? 1 : 0 }}>
+                            <h2 style={{
+                                fontSize: '1.85rem',
+                                fontWeight: 800,
+                                marginBottom: '0.75rem',
+                                color: 'var(--dark)'
+                            }}>What's inside:</h2>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem', fontSize: '1.1rem' }}>
+                                A collection of real lessons from patterns that repeat across early-stage SaaS.
+                                Learn how founders validate ideas, avoid fake traction, and build products people actually use.
+                            </p>
+
+                            <h3 style={{
+                                fontSize: '1.85rem',
+                                fontWeight: 800,
+                                marginTop: '2.5rem',
+                                marginBottom: '1rem',
+                                color: 'var(--dark)'
+                            }}>Table of content:</h3>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '1.25rem' }}>
+                                You'll start by seeing why SaaS ideas often fail even when founders work hard. Then we explore the mistakes behind validation, traction, overbuilding, and distribution.
+                            </p>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '2.5rem' }}>
+                                By the end, you'll understand the patterns that help founders build with clarity instead of confusion.
+                            </p>
+
+                            <div style={{ borderTop: '1px solid var(--border)' }}>
+                                {chapters.map((ch, i) => (
+                                    <div key={i} className="faq-item">
+                                        <button className="faq-question" onClick={() => setOpenIdx(openIdx === i ? null : i)}>
+                                            <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', textAlign: 'left' }}>
+                                                <span className="chapter-num" style={{ margin: 0, fontSize: '1.1rem', minWidth: '32px' }}>{String(i + 1).padStart(2, '0')}</span>
+                                                <span className="chapter-title" style={{ fontWeight: 600, fontSize: '1.1rem' }}>{ch.title}</span>
+                                            </div>
+                                            <span style={{
+                                                transition: 'transform 0.3s',
+                                                transform: openIdx === i ? 'rotate(45deg)' : 'rotate(0)',
+                                                fontSize: '1.2rem',
+                                                color: 'var(--text-secondary)'
+                                            }}>+</span>
+                                        </button>
+                                        <div className={`faq-answer ${openIdx === i ? 'open' : ''}`}>
+                                            <div className="faq-answer-inner">
+                                                <ul style={{ listStyle: 'none', paddingLeft: '3rem', marginTop: '0.25rem', marginBottom: '0' }}>
+                                                    {ch.points.map((point, j) => (
+                                                        <li key={j} style={{ color: 'var(--text-secondary)', marginBottom: '0.6rem', position: 'relative', fontSize: '1.05rem', display: 'flex' }}>
+                                                            <span style={{ color: 'var(--accent)', marginRight: '10px', fontWeight: 'bold' }}>•</span>
+                                                            <span>{point}</span>
+                                                        </li>
+                                                    ))}
+                                                </ul>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+
+                                {/* CTA Button after chapters */}
+                                <div style={{
+                                    display: 'flex',
+                                    justifyContent: 'center',
+                                    marginTop: '3rem',
+                                    position: 'relative'
+                                }}>
+                                    <a
+                                        href="#buy"
+                                        className="btn-primary"
+                                        onClick={(e) => {
+                                            e.preventDefault();
+                                            DodoPaymentsCheckout.DodoPayments.Checkout.open({
+                                                checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
+                                            });
+                                        }}
+                                    >
+                                        <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                                        Get The Ebook
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        /* ──────── Who Is This For ──────── */
+        function WhoIsThisFor() {
+            const [ref, isVisible] = useInView();
+
+            const forYou = [
+                "You’re a first-time founder trying to build your first SaaS",
+                "You feel busy building but aren’t sure if you’re moving in the right direction",
+                "You want to validate ideas before spending months on the wrong product",
+                "You want to understand the patterns behind traction, positioning, and retention",
+            ];
+
+            const notForYou = [
+                "You’re looking for quick startup hacks or growth tricks",
+                "You expect success without talking to users or testing ideas",
+                "You want tools and tactics instead of learning how to think clearly",
+                "You already built and scaled multiple SaaS companies",
+            ];
+
+            return (
+                <section ref={ref} id="audience" style={{ padding: '6rem 0' }}>
+                    <div className="container" style={{ maxWidth: '900px' }}>
+                        <div className={isVisible ? 'anim' : ''} style={{ opacity: isVisible ? 1 : 0 }}>
+                            <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
+                                <h2 style={{
+                                    fontSize: '2rem',
+                                    fontWeight: 800,
+                                    marginBottom: '1rem',
+                                    color: 'var(--dark)'
+                                }}>Who is this Ebook for?</h2>
+                                <p style={{ color: 'var(--text-secondary)', fontSize: '1.1rem', maxWidth: '700px', margin: '0 auto', lineHeight: 1.7 }}>
+                                    This book is written for first-time founders trying to build their first SaaS and understand what actually makes a product succeed or quietly fail.
+                                </p>
+                            </div>
+
+                            <div className="for-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2.5rem' }}>
+                                {/* For you */}
+                                <div className="pillar-card">
+                                    <h3 style={{
+                                        fontSize: '1.3rem',
+                                        fontWeight: 800,
+                                        marginBottom: '1.75rem',
+                                        color: 'var(--dark)',
+                                    }}>This book is for you if...</h3>
+                                    <ul style={{ padding: 0 }}>
+                                        {forYou.map((item, i) => (
+                                            <li key={i} style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '1rem', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
+                                                <span className="icon" style={{ color: 'var(--accent)', marginTop: '2px', fontWeight: 'bold' }}>✓</span>
+                                                <span style={{ lineHeight: 1.6 }}>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+
+                                {/* Not for you */}
+                                <div className="pillar-card">
+                                    <h3 style={{
+                                        fontSize: '1.3rem',
+                                        fontWeight: 800,
+                                        marginBottom: '1.75rem',
+                                        color: 'var(--dark)',
+                                    }}>This book might not be for you if...</h3>
+                                    <ul style={{ padding: 0 }}>
+                                        {notForYou.map((item, i) => (
+                                            <li key={i} style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '1rem', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
+                                                <span className="icon" style={{ color: '#ef4444', marginTop: '2px', fontWeight: 'bold' }}>✗</span>
+                                                <span style={{ lineHeight: 1.6 }}>{item}</span>
+                                            </li>
+                                        ))}
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        /* ──────── Buy Now CTA ──────── */
+        function BuyNow() {
+            const [ref, isVisible] = useInView();
+            return (
+                <section id="buy" ref={ref} style={{ padding: '4rem 0 3rem', background: 'var(--bg-soft)' }}>
+                    <div className="container" style={{ maxWidth: '600px', textAlign: 'center' }}>
+                        <div className={isVisible ? 'anim' : ''} style={{ opacity: isVisible ? 1 : 0 }}>
+                            <h2 style={{
+                                fontSize: '1.85rem',
+                                fontWeight: 800,
+                                lineHeight: 1.3,
+                                marginBottom: '1rem',
+                                color: 'var(--dark)'
+                            }}>Ready to build your SaaS the smart way?</h2>
+                            <p style={{
+                                color: 'var(--text-secondary)',
+                                marginBottom: '2rem',
+                                fontSize: '1.05rem'
+                            }}>
+                                Stop guessing and start building. Get all 14 chapters and every framework I've learned
+                                from years of building SaaS products — for just <strong style={{ color: 'var(--dark)' }}>$19.99</strong>.
+                            </p>
+
+                            <a
+                                href="#buy"
+                                className="btn-primary"
+                                style={{ fontSize: '1.1rem', padding: '1.1rem 2.5rem' }}
+                                onClick={(e) => {
+                                    e.preventDefault();
+                                    DodoPaymentsCheckout.DodoPayments.Checkout.open({
+                                        checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
+                                    });
+                                }}
+                            >
+                                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                                Get The Ebook
+                            </a>
+
+                            <p style={{
+                                marginTop: '1.25rem',
+                                fontSize: '0.85rem',
+                                color: 'var(--text-secondary)'
+                            }}>PDF + EPUB &nbsp;&nbsp; Instant download &nbsp;&nbsp; Read on any device</p>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+        /* ──────── FAQ ──────── */
+        function FAQ() {
+            const [ref, isVisible] = useInView();
+            const [openIdx, setOpenIdx] = useState(null);
+
+            const items = [
+                {
+                    q: 'What format is the ebook?',
+                    a: 'You get a clean PDF and EPUB that works on any device. Read it on your computer, tablet, phone, or even print it out.',
+                },
+                {
+                    q: 'Is this for beginners?',
+                    a: "Yes, but it's not just for beginners. Whether you're pre-launch or already have paying customers, you'll find actionable tactics to accelerate your growth.",
+                },
+                {
+                    q: 'How long is the ebook?',
+                    a: "200+ pages across 14 chapters. It's designed to be read in a few hours, but you'll keep coming back to reference specific frameworks as you build.",
+                },
+                {
+                    q: 'Do I need to know how to code?',
+                    a: 'No. The strategies cover validation, pricing, growth, and operations — not code. These principles apply whether you code yourself or hire a team.',
+                },
+                {
+                    q: 'How do I get the ebook?',
+                    a: "After purchase, you'll get an email with an instant download link. You'll have the ebook in your hands within minutes.",
+                },
+            ];
+
+            return (
+                <section ref={ref} id="faq" style={{ padding: '4rem 0' }}>
+                    <div className="container" style={{ maxWidth: '700px' }}>
+                        <div className={isVisible ? 'anim' : ''} style={{ opacity: isVisible ? 1 : 0 }}>
+                            <h2 style={{
+                                fontSize: '1.85rem',
+                                fontWeight: 800,
+                                marginBottom: '0.75rem',
+                                color: 'var(--dark)'
+                            }}>Got some questions?</h2>
+                            <p style={{ color: 'var(--text-secondary)', marginBottom: '2rem' }}>
+                                Here are a few answers to things you might be wondering about.
+                            </p>
+
+                            <div>
+                                {items.map((item, i) => (
+                                    <div key={i} className="faq-item">
+                                        <button className="faq-question" onClick={() => setOpenIdx(openIdx === i ? null : i)}>
+                                            <span className="chapter-title">{item.q}</span>
+                                            <span style={{
+                                                transition: 'transform 0.3s',
+                                                transform: openIdx === i ? 'rotate(45deg)' : 'rotate(0)',
+                                                fontSize: '1.2rem',
+                                                color: 'var(--text-secondary)'
+                                            }}>+</span>
+                                        </button>
+                                        <div className={`faq-answer ${openIdx === i ? 'open' : ''}`}>
+                                            <div className="faq-answer-inner">
+                                                <p style={{ marginTop: '0.5rem' }}>{item.a}</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                ))}
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            );
+        }
+
+
+
+        /* ──────── Footer ──────── */
+        function Footer() {
+            return (
+                <footer>
+                    <div className="container" style={{ textAlign: 'center' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.85rem' }}>
+                            <span style={{ fontWeight: 700, color: 'var(--dark)', fontSize: '1.2rem', lineHeight: 1.4, maxWidth: '500px' }}>
+                                The SaaS Secrets Nobody Tells You
+                            </span>
+                            <a href="https://x.com/1Umairshaikh" target="_blank" rel="noopener noreferrer" className="footer-social">
+                                <svg width="14" height="14" fill="currentColor" viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" /></svg>
+                                Umair Shaikh
+                            </a>
+                            <p style={{ marginTop: '0.5rem', fontSize: '0.85rem', color: 'var(--text-secondary)' }}>© 2026 Umair Shaikh. All rights reserved.</p>
+                        </div>
+                    </div>
+                </footer>
+            );
+        }
+
+        /* ──────── App ──────── */
+        function App() {
+            const [theme, setTheme] = useState(() => {
+                return localStorage.getItem('theme') || 'light';
+            });
+
+            useEffect(() => {
+                document.body.classList.toggle('dark-mode', theme === 'dark');
+                localStorage.setItem('theme', theme);
+
+                // Initialize Dodo Payments SDK
+                if (window.DodoPaymentsCheckout) {
+                    DodoPaymentsCheckout.DodoPayments.Initialize({
+                        mode: 'live', // Change to 'test' if needed
+                        displayType: 'overlay'
+                    });
+                }
+            }, [theme]);
+
+            const toggleTheme = () => {
+                setTheme(prev => prev === 'light' ? 'dark' : 'light');
+            };
+
+            return (
+                <>
+                    <SparkBackground />
+                    <Navbar theme={theme} toggleTheme={toggleTheme} />
+                    <Hero theme={theme} />
+                    <Story />
+                    <Pillars />
+                    <TableOfContents />
+                    <WhoIsThisFor />
+                    <FAQ />
+                    <BuyNow />
+
+                    <Footer />
+                </>
+            );
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />);
+    </script>
+</body>
+
+</html>
