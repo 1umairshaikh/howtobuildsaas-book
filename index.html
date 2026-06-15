@@ -6,7 +6,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>The SaaS Secrets Nobody Tells You — by Umair Shaikh</title>
     <meta name="description"
-        content="Avoid costly mistakes. Build SaaS that works. The practical guide by Umair Shaikh — get your copy for just $19.99." />
+        content="Avoid costly mistakes. Build SaaS that works. The practical guide by Umair Shaikh — get your copy for just $14.99." />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='goldGrad' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='1.5' y='1.5' width='29' height='29' rx='8' fill='%23faf8f5' stroke='%23ebdcc3' stroke-width='1.25'/%3E%3Ccircle cx='20' cy='12' r='7.5' fill='none' stroke='%231e293b' stroke-width='2.25'/%3E%3Cpath d='M15.5 12a4.5 4.5 0 0 1 4.5-4.5' fill='none' stroke='%23ffffff' stroke-width='1' opacity='0.7' stroke-linecap='round'/%3E%3Cline x1='14.5' y1='17.5' x2='7.5' y2='24.5' stroke='%231e293b' stroke-width='3.5' stroke-linecap='round'/%3E%3Cline x1='15.5' y1='16.5' x2='14.5' y2='17.5' stroke='%2364748b' stroke-width='2.5' stroke-linecap='round'/%3E%3Cpath d='M20 9 C20 12, 20 12, 22.5 12 C20 12, 20 12, 20 15 C20 12, 20 12, 17.5 12 C20 12, 20 12, 20 9 Z' fill='url(%23goldGrad)'/%3E%3Cpath d='M27 19.5 C27 20.5, 27 20.5, 28.5 20.5 C27 20.5, 27 20.5, 27 21.5 C27 20.5, 27 20.5, 25.5 20.5 C27 20.5, 27 20.5, 27 19.5 Z' fill='%23fbbf24' opacity='0.8'/%3E%3C/svg%3E" />
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -78,68 +81,69 @@
         }
 
         .highlight {
-            background: linear-gradient(120deg, var(--accent-light) 0%, var(--accent-light) 100%);
-            background-repeat: no-repeat;
-            background-size: 100% 35%;
-            background-position: 0 88%;
             font-weight: 700;
+            color: var(--dark);
         }
 
         /* Price badge */
         .price-badge {
-            background: #2563eb;
-            /* Solid, modern blue for light mode */
-            color: white;
-            width: 105px;
-            height: 105px;
-            padding: 0;
-            border-radius: 50%;
-            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35), inset 0 2px 4px rgba(255, 255, 255, 0.2);
             position: absolute;
             top: -15px;
             right: -20px;
             z-index: 10;
-            transform: rotate(6deg);
-            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 10px 16px;
+            width: auto;
+            height: auto;
+            min-width: 125px;
+            border-radius: 8px;
+            background: var(--accent);
+            border: 1.5px solid var(--dark);
+            box-shadow: 4px 4px 0px var(--dark);
             display: flex;
             flex-direction: column;
             align-items: center;
             justify-content: center;
             gap: 2px;
-            transition: transform 0.3s ease;
+            transform: rotate(-3deg);
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .price-badge:hover {
-            transform: rotate(0deg) scale(1.05);
+            transform: rotate(0deg) translate(-2px, -2px);
+            box-shadow: 6px 6px 0px var(--dark);
         }
 
         body.dark-mode .price-badge {
-            background: rgba(30, 64, 175, 0.4);
-            /* Deeper, frosted blue for dark mode */
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4),
-                0 0 20px rgba(37, 99, 235, 0.3),
-                inset 0 1px 1px rgba(255, 255, 255, 0.15);
+            background: var(--dark-card);
+            border: 1.5px solid var(--dark);
+            box-shadow: 4px 4px 0px var(--dark);
         }
 
         .price-badge-title {
-            font-size: 0.55rem;
+            font-size: 0.52rem;
             text-transform: uppercase;
-            letter-spacing: 0.08em;
-            font-weight: 700;
-            opacity: 0.85;
-            text-align: center;
+            letter-spacing: 0.05em;
+            font-weight: 800;
             line-height: 1.2;
-            padding: 0 0.5rem;
+            text-align: center;
+            color: #ffffff;
+        }
+
+        .price-badge-old {
+            text-decoration: line-through;
+            opacity: 0.65;
+            font-size: 0.88rem;
+            font-weight: 600;
+            margin-top: 2px;
+            color: #ffffff;
         }
 
         .price-badge-amount {
-            font-size: 1.35rem;
+            color: #ffffff;
+            font-size: 1.45rem;
             font-weight: 900;
-            line-height: 1;
-            letter-spacing: -0.02em;
+            line-height: 1.1;
+            margin-top: 1px;
         }
 
         /* CTA Button */
@@ -245,22 +249,52 @@
             border: 1px solid var(--border);
         }
 
-        /* Pillar Cards */
+        /* Pillar Cards (Flip Effect) */
         .pillar-card {
-            background: var(--bg);
-            border: 2px solid var(--border);
-            border-radius: 1.5rem;
-            padding: 3rem 2.5rem;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
-            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
-            position: relative;
-            overflow: hidden;
-            height: 100%;
+            background: transparent;
+            border: none;
+            box-shadow: none;
             perspective: 1000px;
-            transform-style: preserve-3d;
+            cursor: pointer;
+            height: 430px; /* fixed height for 3D flip */
+            position: relative;
         }
 
-        body.dark-mode .pillar-card {
+        .pillar-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.12);
+            transform-style: preserve-3d;
+            border-radius: 1.5rem;
+        }
+
+        .pillar-card.flipped .pillar-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .pillar-card-front, .pillar-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+            padding: 2.25rem 1.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+            
+            background: var(--card-bg, var(--bg));
+            border: 2px solid var(--card-border, var(--border));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+        }
+
+        body.dark-mode .pillar-card-front,
+        body.dark-mode .pillar-card-back {
             background: rgba(30, 41, 59, 0.4);
             border: 2px solid rgba(255, 255, 255, 0.18);
             box-shadow: 0 10px 40px rgba(0, 0, 0, 0.25), inset 0 0 0 1px rgba(255, 255, 255, 0.05);
@@ -268,25 +302,58 @@
             -webkit-backdrop-filter: blur(16px);
         }
 
-        .pillar-card:hover {
-            transform: translateY(-12px) scale(1.03) rotateX(2deg) rotateY(1deg);
-            box-shadow: 0 30px 60px rgba(37, 99, 235, 0.15), 0 0 0 1px rgba(37, 99, 235, 0.4);
+        .pillar-card-back {
+            transform: rotateY(180deg);
+            justify-content: center;
+            padding: 2rem 1.75rem;
+        }
+
+        .pillar-card:hover .pillar-card-front,
+        .pillar-card:hover .pillar-card-back {
             border-color: rgba(37, 99, 235, 0.5);
         }
 
-        body.dark-mode .pillar-card:hover {
+        /* Hover Zoom Effect Intact */
+        .pillar-card:hover .pillar-card-inner {
+            transform: translateY(-12px) scale(1.03);
+            box-shadow: 0 30px 60px rgba(37, 99, 235, 0.15), 0 0 0 1px rgba(37, 99, 235, 0.4);
+        }
+        
+        .pillar-card.flipped:hover .pillar-card-inner {
+            transform: translateY(-12px) scale(1.03) rotateY(180deg);
+        }
+
+        body.dark-mode .pillar-card:hover .pillar-card-front,
+        body.dark-mode .pillar-card:hover .pillar-card-back {
             border-color: #3b82f6;
-            /* Vibrant blue for dark mode hover */
             box-shadow: 0 20px 50px rgba(0, 0, 0, 0.4),
                 0 0 20px rgba(59, 130, 246, 0.4),
                 inset 0 0 0 1px rgba(59, 130, 246, 0.3);
+        }
+
+        .flip-hint {
+            margin-top: auto;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            opacity: 0.8;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+            transition: opacity 0.3s;
+            animation: pulseHint 2s infinite ease-in-out;
+        }
+        
+        @keyframes pulseHint {
+            0%, 100% { opacity: 0.5; transform: translateY(0); }
+            50% { opacity: 1; transform: translateY(3px); }
         }
 
         .pillar-icon-wrapper {
             width: 80px;
             height: 80px;
             border-radius: 50%;
-            background: rgba(37, 99, 235, 0.08);
+            background: var(--icon-bg-light);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -294,11 +361,11 @@
             font-size: 2.2rem;
             position: relative;
             z-index: 1;
-            transition: background 0.3s ease;
+            transition: all 0.3s ease;
         }
 
         body.dark-mode .pillar-icon-wrapper {
-            background: rgba(37, 99, 235, 0.15);
+            background: var(--icon-bg-dark);
         }
 
         .pillar-icon-wrapper::after {
@@ -306,14 +373,19 @@
             position: absolute;
             inset: 0;
             border-radius: 50%;
-            box-shadow: 0 0 20px rgba(37, 99, 235, 0.4);
+            box-shadow: 0 0 20px var(--icon-glow);
             z-index: -1;
             opacity: 0;
             transition: opacity 0.3s ease;
         }
 
         .pillar-card:hover .pillar-icon-wrapper {
-            background: rgba(37, 99, 235, 0.15);
+            background: var(--icon-bg-light);
+            transform: scale(1.05);
+        }
+
+        body.dark-mode .pillar-card:hover .pillar-icon-wrapper {
+            background: var(--icon-bg-dark);
         }
 
         .pillar-card:hover .pillar-icon-wrapper::after {
@@ -341,26 +413,95 @@
             min-width: 28px;
         }
 
-        /* Who is this for cards */
-        .for-card {
-            border: 1px solid var(--border);
-            border-radius: 1rem;
-            padding: 2.5rem;
-        }
-
-        .for-card li {
-            list-style: none;
-            padding: 0.6rem 0;
+        /* Audience Card Section (For / Not For You) */
+        .audience-card-positive, .audience-card-negative {
+            border-radius: 1.5rem;
+            padding: 3rem 2.5rem;
             display: flex;
-            align-items: flex-start;
-            gap: 0.75rem;
-            font-size: 1.02rem;
-            color: var(--text);
+            flex-direction: column;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+            border: 2px solid transparent;
         }
 
-        .for-card li .icon {
-            flex-shrink: 0;
-            margin-top: 3px;
+        /* Positive Card (Light Mode default) */
+        .audience-card-positive {
+            background: linear-gradient(135deg, #ffffff 0%, #eff6ff 100%);
+            border-color: #dbeafe;
+            box-shadow: 0 15px 35px rgba(37, 99, 235, 0.04);
+        }
+
+        .audience-card-positive:hover {
+            transform: translateY(-8px);
+            border-color: #bfdbfe;
+            box-shadow: 0 25px 50px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Negative Card (Sleek Dark Mode default) */
+        .audience-card-negative {
+            background: #0f172a;
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .audience-card-negative:hover {
+            transform: translateY(-8px);
+            border-color: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+        }
+
+        /* Top Labels */
+        .audience-badge {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.15em;
+            font-weight: 700;
+            margin-bottom: 1.25rem;
+            display: inline-block;
+        }
+
+        .audience-badge-pos {
+            color: #2563eb;
+        }
+
+        .audience-badge-neg {
+            color: #94a3b8;
+        }
+
+        /* Dark Mode overrides */
+        body.dark-mode .audience-card-positive {
+            background: rgba(30, 41, 59, 0.45);
+            border-color: rgba(37, 99, 235, 0.25);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        body.dark-mode .audience-card-positive:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 20px 45px rgba(37, 99, 235, 0.15), 0 0 15px rgba(37, 99, 235, 0.1);
+        }
+
+        body.dark-mode .audience-card-negative {
+            background: rgba(15, 23, 42, 0.6);
+            border-color: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        body.dark-mode .audience-card-negative:hover {
+            border-color: rgba(255, 255, 255, 0.12);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.35);
+        }
+
+        body.dark-mode .audience-badge-pos {
+            color: #60a5fa;
+        }
+
+        body.dark-mode .audience-badge-neg {
+            color: #64748b;
         }
 
         /* FAQ */
@@ -678,6 +819,102 @@
             gap: 0.75rem;
         }
 
+        /* Guarantee Box styling */
+        .guarantee-box {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            max-width: 540px;
+            margin: 1.5rem 0 0;
+            padding: 1.1rem 1.4rem;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(248, 250, 252, 0.6);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            text-align: left;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+        }
+
+        body.dark-mode .guarantee-box {
+            background: rgba(15, 23, 42, 0.45);
+            border-color: rgba(37, 99, 235, 0.15);
+            box-shadow: 0 4px 25px rgba(0, 0, 0, 0.25),
+                        0 0 15px rgba(37, 99, 235, 0.03);
+        }
+
+        .guarantee-box:hover {
+            transform: translateY(-2px);
+            border-color: rgba(37, 99, 235, 0.3);
+            box-shadow: 0 6px 24px rgba(37, 99, 235, 0.06);
+        }
+
+        body.dark-mode .guarantee-box:hover {
+            border-color: rgba(37, 99, 235, 0.4);
+            box-shadow: 0 6px 30px rgba(37, 99, 235, 0.1),
+                        0 0 20px rgba(37, 99, 235, 0.05);
+        }
+
+        .guarantee-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            background: var(--accent-light);
+            color: var(--accent);
+            border-radius: 10px;
+            font-size: 1.3rem;
+            transition: transform 0.3s ease;
+        }
+
+        .guarantee-box:hover .guarantee-icon {
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        .guarantee-text {
+            font-size: 0.92rem;
+            line-height: 1.55;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .guarantee-text strong {
+            color: var(--dark);
+            font-weight: 700;
+        }
+
+        .guarantee-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.2s ease;
+            border-bottom: 1px dashed rgba(37, 99, 235, 0.4);
+            padding-bottom: 1px;
+        }
+
+        .guarantee-link:hover {
+            color: var(--accent-dark);
+            border-bottom-style: solid;
+            border-bottom-color: var(--accent-dark);
+        }
+
+        @media (max-width: 768px) {
+            .guarantee-box {
+                margin: 1.5rem auto 0;
+            }
+        }
+
+        @media (max-width: 640px) {
+            .guarantee-box {
+                gap: 0.75rem;
+                padding: 1rem;
+                margin-top: 1.25rem;
+            }
+        }
+
         @media (max-width: 640px) {
             .navbar-links {
                 display: none;
@@ -710,21 +947,30 @@
             }
 
             /* Hero Mobile */
+            .hero-section {
+                padding: 5.5rem 0 3rem !important;
+            }
+
             .hero-grid {
-                flex-direction: column-reverse;
-                gap: 3rem !important;
+                flex-direction: column-reverse !important;
+                gap: 2.5rem !important;
                 text-align: center;
             }
 
             .hero-title {
-                font-size: 2.1rem !important;
-                margin-bottom: 1rem !important;
+                font-size: 1.85rem !important;
+                line-height: 1.38 !important;
             }
 
             .hero-subtitle {
-                font-size: 1.05rem !important;
-                margin-bottom: 2rem !important;
+                font-size: 1rem !important;
                 max-width: 100% !important;
+                text-align: center !important;
+            }
+
+            .hero-book-wrap {
+                max-width: 300px !important;
+                margin: 0 auto !important;
             }
 
             .cta-row {
@@ -732,22 +978,47 @@
             }
         }
 
+        /* Hero Section */
+        .hero-section {
+            padding: 7.5rem 0 4.5rem;
+            position: relative;
+        }
+
         /* Hero Text Styles */
         .hero-title {
-            font-size: 2.8rem;
-            font-weight: 900;
-            line-height: 1.15;
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.35;
             letter-spacing: -0.02em;
-            margin-bottom: 1.5rem;
+            margin-bottom: 1.25rem;
             color: var(--dark);
+            text-wrap: balance;
+        }
+
+        .serif-highlight {
+            font-family: 'Playfair Display', Georgia, serif;
+            font-style: italic;
+            font-weight: 500;
+            color: var(--accent);
+            letter-spacing: -0.01em;
+            display: inline;
+        }
+        
+        body.dark-mode .serif-highlight {
+            color: #60a5fa;
         }
 
         .hero-subtitle {
-            font-size: 1.15rem;
+            font-size: 1.1rem;
             color: var(--text-secondary);
             margin-bottom: 2.5rem;
-            max-width: 540px;
-            line-height: 1.7;
+            max-width: 480px;
+            line-height: 1.6;
+        }
+
+        /* Book wrapper */
+        .hero-book-wrap {
+            position: relative;
         }
 
         .theme-toggle {
@@ -907,10 +1178,25 @@
             }
 
             .price-badge {
-                font-size: 0.95rem;
-                padding: 0.5rem 1.1rem;
+                padding: 6px 10px;
+                min-width: 95px;
                 top: -10px;
-                right: -8px;
+                right: -10px;
+                box-shadow: 3px 3px 0px var(--dark);
+            }
+
+            .price-badge-title {
+                font-size: 0.44rem;
+            }
+
+            .price-badge-old {
+                font-size: 0.72rem;
+                margin-top: 0px;
+            }
+
+            .price-badge-amount {
+                font-size: 1.15rem;
+                margin-top: 0px;
             }
         }
     </style>
@@ -1017,9 +1303,7 @@
             const handleBuy = (e) => {
                 e.preventDefault();
                 closeMenu();
-                DodoPaymentsCheckout.DodoPayments.Checkout.open({
-                    checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID'
-                });
+                window.location.href = 'https://checkout.dodopayments.com/buy/pdt_0NeETib6cXJc2tqQAn92k?quantity=1&redirect_url=https://www.howtobuildsaas.com%2Fsuccess';
             };
 
             return (
@@ -1066,32 +1350,41 @@
             );
         }
 
+        /* ──────── Guarantee Box ──────── */
+        function GuaranteeBox() {
+            return (
+                <div className="guarantee-box">
+                    <div className="guarantee-icon">
+                        <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+                        </svg>
+                    </div>
+                    <div className="guarantee-text">
+                        <strong>30-day money-back guarantee.</strong> If this book is not for you, just email me at <a href="mailto:umair@shaikhumair.com" className="guarantee-link">umair@shaikhumair.com</a> or reach me on X <a href="https://x.com/1umairshaikh" target="_blank" rel="noopener noreferrer" className="guarantee-link">@1umairshaikh</a> for a full refund.
+                    </div>
+                </div>
+            );
+        }
+
         /* ──────── Hero ──────── */
         function Hero({ theme }) {
             return (
-                <section id="home" style={{ padding: '6.5rem 0 4rem' }}>
-                    <div className="container" style={{ maxWidth: '1200px' }}>
-                        <div className="hero-grid" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6rem' }}>
+                <section id="home" className="hero-section">
+                    <div className="container" style={{ maxWidth: '1140px', position: 'relative', zIndex: 1 }}>
+                        <div className="hero-grid" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4rem' }}>
                             {/* Text */}
                             <div className="hero-text" style={{ flex: 1 }}>
                                 <h1 className="hero-title">
-                                    A clear guide for first-time founders who want to <span className="highlight">avoid costly mistakes</span> and build SaaS products people actually use.
+                                    A clear guide for <em className="serif-highlight">first-time founders</em> who want to <span className="highlight">avoid costly mistakes</span> and build SaaS products people <em className="serif-highlight">actually use</em>.
                                 </h1>
                                 <p className="hero-subtitle">
-                                    Avoid the mistakes that quietly kill most SaaS products.<br />
-                                    Learn how real founders validate, position, and grow products that people actually need.
+                                    Avoid the mistakes that quietly kill most SaaS products. Learn how real founders validate, position, and grow products that people actually need.
                                 </p>
 
                                 <div className="cta-row" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
                                     <a
-                                        href="#buy"
+                                        href="https://checkout.dodopayments.com/buy/pdt_0NeETib6cXJc2tqQAn92k?quantity=1&redirect_url=https://www.howtobuildsaas.com%2Fsuccess"
                                         className="btn-primary"
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            DodoPaymentsCheckout.DodoPayments.Checkout.open({
-                                                checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
-                                            });
-                                        }}
                                     >
                                         <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
                                         Get The Ebook
@@ -1101,26 +1394,32 @@
                             </div>
 
                             {/* Book cover */}
-                            <div style={{ position: 'relative', flexShrink: 0 }}>
-                                <div className="animate-float" style={{ position: 'relative' }}>
+                            <div className="hero-book-wrap" style={{ flexShrink: 0 }}>
+                                <div className="animate-float" style={{ position: 'relative', zIndex: 1 }}>
                                     <div className="price-badge">
                                         <span className="price-badge-title">Early Reader Price</span>
-                                        <span className="price-badge-amount">$19.99</span>
+                                        <span className="price-badge-old">$19.99</span>
+                                        <span className="price-badge-amount">$14.99</span>
                                     </div>
                                     <img
                                         src="./Cover-Page.png"
                                         alt="The SaaS Secrets Nobody Tells You — Book Cover"
                                         style={{
-                                            width: '520px',
+                                            width: '420px',
                                             maxWidth: '100%',
                                             borderRadius: '12px',
                                             boxShadow: theme === 'dark'
-                                                ? '0 8px 32px rgba(0,0,0,0.5)'
-                                                : '0 8px 32px rgba(0,0,0,0.12)'
+                                                ? '0 12px 40px rgba(0,0,0,0.5)'
+                                                : '0 12px 40px rgba(0,0,0,0.1)'
                                         }}
                                     />
                                 </div>
                             </div>
+                        </div>
+
+                        {/* Guarantee below hero */}
+                        <div style={{ maxWidth: '600px', margin: '3rem auto 0' }}>
+                            <GuaranteeBox />
                         </div>
                     </div>
                 </section>
@@ -1209,24 +1508,68 @@
                                 In many ways, it's the book I wish I had before building my first SaaS.
                             </p>
 
-                            <div style={{ display: 'flex', justifyContent: 'center', marginTop: '1rem' }}>
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', marginTop: '1.5rem' }}>
                                 <a
-                                    href="#buy"
+                                    href="https://checkout.dodopayments.com/buy/pdt_0NeETib6cXJc2tqQAn92k?quantity=1&redirect_url=https://www.howtobuildsaas.com%2Fsuccess"
                                     className="btn-primary"
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        DodoPaymentsCheckout.DodoPayments.Checkout.open({
-                                            checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
-                                        });
-                                    }}
                                 >
                                     <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
                                     Get The Ebook
                                 </a>
+                                <GuaranteeBox />
                             </div>
                         </div>
                     </div>
                 </section>
+            );
+        }
+
+        function PillarCard({ item, delay }) {
+            const [flipped, setFlipped] = useState(false);
+            
+            return (
+                <div 
+                    className={`pillar-card ${flipped ? 'flipped' : ''}`} 
+                    onClick={() => setFlipped(!flipped)}
+                    style={{ 
+                        animationDelay: delay,
+                        '--icon-color': item.color,
+                        '--icon-bg-light': item.bgLight,
+                        '--icon-bg-dark': item.bgDark,
+                        '--icon-glow': item.glow,
+                        '--card-bg': item.cardBgLight,
+                        '--card-border': item.cardBorderLight
+                    }}
+                >
+                    <div className="pillar-card-inner">
+                        {/* Front */}
+                        <div className="pillar-card-front">
+                            <div className="pillar-icon-wrapper">{item.icon}</div>
+                            <h3 style={{
+                                fontSize: '1.4rem',
+                                fontWeight: 800,
+                                marginBottom: '1.5rem',
+                                color: 'var(--text)',
+                            }}>{item.title}</h3>
+                            <div className="flip-hint">Click to flip <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/></svg></div>
+                        </div>
+                        {/* Back */}
+                        <div className="pillar-card-back">
+                            <h3 style={{
+                                fontSize: '1.15rem',
+                                fontWeight: 800,
+                                marginBottom: '1.2rem',
+                                color: 'var(--text)',
+                            }}>{item.title}</h3>
+                            <p style={{
+                                fontSize: '0.98rem',
+                                color: 'var(--text-secondary)',
+                                lineHeight: 1.6,
+                                margin: 0
+                            }}>{item.desc}</p>
+                        </div>
+                    </div>
+                </div>
             );
         }
 
@@ -1235,19 +1578,37 @@
             const [ref, isVisible] = useInView();
             const items = [
                 {
-                    icon: '🔍',
+                    icon: <svg width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" style={{ color: 'var(--icon-color)' }}><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>,
                     title: 'Build With Clarity',
                     desc: 'Stop guessing what works. Learn how to validate ideas properly, recognize real demand, and avoid the thinking traps that cause many SaaS products to fail before they ever find users.',
+                    color: '#fbbf24',
+                    bgLight: 'linear-gradient(135deg, rgba(245, 158, 11, 0.18) 0%, rgba(251, 191, 36, 0.06) 100%)',
+                    bgDark: 'linear-gradient(135deg, rgba(245, 158, 11, 0.28) 0%, rgba(251, 191, 36, 0.08) 100%)',
+                    glow: 'rgba(245, 158, 11, 0.45)',
+                    cardBgLight: '#fffdf5',
+                    cardBorderLight: 'rgba(245, 158, 11, 0.15)'
                 },
                 {
-                    icon: '🎯',
+                    icon: <svg width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" style={{ color: 'var(--icon-color)' }}><circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="6"></circle><circle cx="12" cy="12" r="2"></circle></svg>,
                     title: 'Understand What Actually Matters',
                     desc: 'Focus on the decisions that truly shape early SaaS success. Learn the patterns behind positioning, simplicity, pricing, and retention so you spend less time building blindly and more time building what users actually need.',
+                    color: '#10b981',
+                    bgLight: 'linear-gradient(135deg, rgba(16, 185, 129, 0.18) 0%, rgba(52, 211, 153, 0.06) 100%)',
+                    bgDark: 'linear-gradient(135deg, rgba(16, 185, 129, 0.28) 0%, rgba(52, 211, 153, 0.08) 100%)',
+                    glow: 'rgba(16, 185, 129, 0.45)',
+                    cardBgLight: '#f6fdf9',
+                    cardBorderLight: 'rgba(16, 185, 129, 0.15)'
                 },
                 {
-                    icon: '🛡️',
+                    icon: <svg width="36" height="36" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" viewBox="0 0 24 24" style={{ color: 'var(--icon-color)' }}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>,
                     title: 'Avoid Costly Founder Mistakes',
                     desc: 'Most SaaS failures don’t happen because founders lack effort. They happen because founders misread signals, overbuild too early, and avoid uncomfortable but necessary work like distribution and user conversations. This book helps you recognize those mistakes before they cost you months of effort.',
+                    color: '#ef4444',
+                    bgLight: 'linear-gradient(135deg, rgba(239, 68, 68, 0.18) 0%, rgba(248, 113, 113, 0.06) 100%)',
+                    bgDark: 'linear-gradient(135deg, rgba(239, 68, 68, 0.28) 0%, rgba(248, 113, 113, 0.08) 100%)',
+                    glow: 'rgba(239, 68, 68, 0.45)',
+                    cardBgLight: '#fff8f8',
+                    cardBorderLight: 'rgba(239, 68, 68, 0.15)'
                 },
             ];
 
@@ -1256,20 +1617,7 @@
                     <div className={`container ${isVisible ? 'anim' : ''}`} style={{ opacity: isVisible ? 1 : 0, maxWidth: '1200px' }}>
                         <div className="pillars-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem' }}>
                             {items.map((item, i) => (
-                                <div key={i} className="pillar-card" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-                                    <div className="pillar-icon-wrapper">{item.icon}</div>
-                                    <h3 style={{
-                                        fontSize: '1.25rem',
-                                        fontWeight: 800,
-                                        marginBottom: '1rem',
-                                        color: 'var(--text)',
-                                    }}>{item.title}</h3>
-                                    <p style={{
-                                        fontSize: '1.05rem',
-                                        color: 'var(--text-secondary)',
-                                        lineHeight: 1.7
-                                    }}>{item.desc}</p>
-                                </div>
+                                <PillarCard key={i} item={item} delay={`${i * 0.15}s`} />
                             ))}
                         </div>
                     </div>
@@ -1289,13 +1637,13 @@
                         "Why technical skill is overrated early",
                         "What actually matters in the first 90 days",
                         "How non-technical founders quietly win",
-                        "The illusion of \"building progress\""
+                        "The illusion of “building progress”"
                     ]
                 },
                 {
                     title: "Why Most Ideas Feel Good but Die",
                     points: [
-                        "Interest vs. demand",
+                        "Interest vs demand",
                         "Why validation is misunderstood",
                         "The fake signals founders trust"
                     ]
@@ -1304,26 +1652,23 @@
                     title: "Early Traction Lies",
                     points: [
                         "Why your first users mislead you",
-                        "Curiosity vs. commitment",
+                        "Curiosity vs commitment",
                         "What real traction looks like"
                     ]
                 },
                 {
                     title: "Building Before Anyone Cares",
                     points: [
-                        "Why founders overbuild",
-                        "The emotional reasons behind it",
-                        "The cost of delayed feedback",
-                        "When features become avoidance"
+                        "The Psychology of Overbuilding",
+                        "The cost of delayed feedback"
                     ]
                 },
                 {
                     title: "Distribution Is Avoided, Not Hard",
                     points: [
                         "Why founders secretly hate distribution",
-                        "Selling vs. self-image",
+                        "Selling vs self-image",
                         "Comfort zones that kill growth",
-                        "Why \"I'll do it later\" never works",
                         "Distribution as a daily habit"
                     ]
                 },
@@ -1331,16 +1676,15 @@
                     title: "Churn Is Not a Feature Problem",
                     points: [
                         "Why users leave silently",
-                        "Optional products vs. necessary products",
+                        "Optional products vs necessary products",
                         "Retention psychology"
                     ]
                 },
                 {
                     title: "Positioning Is Everything",
                     points: [
-                        "Being different vs. being clear",
-                        "Competing against habits, not tools",
-                        "The one-sentence clarity test"
+                        "Clarity Is the Strategy",
+                        "Competing against habits, not tools"
                     ]
                 },
                 {
@@ -1467,23 +1811,19 @@
                                 {/* CTA Button after chapters */}
                                 <div style={{
                                     display: 'flex',
-                                    justifyContent: 'center',
+                                    flexDirection: 'column',
+                                    alignItems: 'center',
                                     marginTop: '3rem',
                                     position: 'relative'
                                 }}>
                                     <a
-                                        href="#buy"
+                                        href="https://checkout.dodopayments.com/buy/pdt_0NeETib6cXJc2tqQAn92k?quantity=1&redirect_url=https://www.howtobuildsaas.com%2Fsuccess"
                                         className="btn-primary"
-                                        onClick={(e) => {
-                                            e.preventDefault();
-                                            DodoPaymentsCheckout.DodoPayments.Checkout.open({
-                                                checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
-                                            });
-                                        }}
                                     >
                                         <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
                                         Get The Ebook
                                     </a>
+                                    <GuaranteeBox />
                                 </div>
                             </div>
                         </div>
@@ -1512,12 +1852,12 @@
 
             return (
                 <section ref={ref} id="audience" style={{ padding: '6rem 0' }}>
-                    <div className="container" style={{ maxWidth: '900px' }}>
+                    <div className="container" style={{ maxWidth: '950px' }}>
                         <div className={isVisible ? 'anim' : ''} style={{ opacity: isVisible ? 1 : 0 }}>
                             <div style={{ textAlign: 'center', marginBottom: '3.5rem' }}>
                                 <h2 style={{
-                                    fontSize: '2rem',
-                                    fontWeight: 800,
+                                    fontSize: '2.2rem',
+                                    fontWeight: 900,
                                     marginBottom: '1rem',
                                     color: 'var(--dark)'
                                 }}>Who is this Ebook for?</h2>
@@ -1526,38 +1866,66 @@
                                 </p>
                             </div>
 
-                            <div className="for-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))', gap: '2.5rem' }}>
+                            <div className="for-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(360px, 1fr))', gap: '2.5rem' }}>
                                 {/* For you */}
-                                <div className="pillar-card">
+                                <div className="audience-card-positive">
+                                    <span className="audience-badge audience-badge-pos">THE TARGET FOUNDER</span>
                                     <h3 style={{
-                                        fontSize: '1.3rem',
+                                        fontSize: '1.45rem',
                                         fontWeight: 800,
-                                        marginBottom: '1.75rem',
+                                        marginBottom: '2rem',
                                         color: 'var(--dark)',
                                     }}>This book is for you if...</h3>
-                                    <ul style={{ padding: 0 }}>
+                                    <ul style={{ padding: 0, listStyle: 'none', margin: 0 }}>
                                         {forYou.map((item, i) => (
-                                            <li key={i} style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '1rem', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-                                                <span className="icon" style={{ color: 'var(--accent)', marginTop: '2px', fontWeight: 'bold' }}>✓</span>
-                                                <span style={{ lineHeight: 1.6 }}>{item}</span>
+                                            <li key={i} style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '1rem', fontSize: '1.02rem' }}>
+                                                <span className="icon" style={{ 
+                                                    color: '#2563eb', 
+                                                    background: 'rgba(37, 99, 235, 0.08)',
+                                                    width: '24px',
+                                                    height: '24px',
+                                                    borderRadius: '50%',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                    flexShrink: 0,
+                                                    fontSize: '0.85rem',
+                                                    fontWeight: 'bold',
+                                                    marginTop: '2px'
+                                                }}>✓</span>
+                                                <span style={{ lineHeight: 1.6, color: 'var(--text)' }}>{item}</span>
                                             </li>
                                         ))}
                                     </ul>
                                 </div>
 
                                 {/* Not for you */}
-                                <div className="pillar-card">
+                                <div className="audience-card-negative">
+                                    <span className="audience-badge audience-badge-neg">THE EXCLUSIONS</span>
                                     <h3 style={{
-                                        fontSize: '1.3rem',
+                                        fontSize: '1.45rem',
                                         fontWeight: 800,
-                                        marginBottom: '1.75rem',
-                                        color: 'var(--dark)',
+                                        marginBottom: '2rem',
+                                        color: '#ffffff',
                                     }}>This book might not be for you if...</h3>
-                                    <ul style={{ padding: 0 }}>
+                                    <ul style={{ padding: 0, listStyle: 'none', margin: 0 }}>
                                         {notForYou.map((item, i) => (
-                                            <li key={i} style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '1rem', fontSize: '1.05rem', color: 'var(--text-secondary)' }}>
-                                                <span className="icon" style={{ color: '#ef4444', marginTop: '2px', fontWeight: 'bold' }}>✗</span>
-                                                <span style={{ lineHeight: 1.6 }}>{item}</span>
+                                            <li key={i} style={{ marginBottom: '1.25rem', display: 'flex', alignItems: 'flex-start', gap: '1rem', fontSize: '1.02rem' }}>
+                                                <span className="icon" style={{ 
+                                                    color: '#ef4444', 
+                                                    background: 'rgba(239, 68, 68, 0.12)',
+                                                    width: '24px',
+                                                    height: '24px',
+                                                    borderRadius: '50%',
+                                                    display: 'flex',
+                                                    alignItems: 'center',
+                                                    justifyContent: 'center',
+                                                    flexShrink: 0,
+                                                    fontSize: '0.85rem',
+                                                    fontWeight: 'bold',
+                                                    marginTop: '2px'
+                                                }}>✕</span>
+                                                <span style={{ lineHeight: 1.6, color: '#e2e8f0' }}>{item}</span>
                                             </li>
                                         ))}
                                     </ul>
@@ -1589,29 +1957,27 @@
                                 fontSize: '1.05rem'
                             }}>
                                 Stop guessing and start building. Get all 14 chapters and every framework I've learned
-                                from years of building SaaS products — for just <strong style={{ color: 'var(--dark)' }}>$19.99</strong>.
+                                from years of building SaaS products — for just <span style={{ textDecoration: 'line-through', opacity: 0.5, marginRight: '6px' }}>$19.99</span><strong style={{ color: 'var(--accent)', fontSize: '1.15rem' }}>$14.99</strong>.
                             </p>
 
-                            <a
-                                href="#buy"
-                                className="btn-primary"
-                                style={{ fontSize: '1.1rem', padding: '1.1rem 2.5rem' }}
-                                onClick={(e) => {
-                                    e.preventDefault();
-                                    DodoPaymentsCheckout.DodoPayments.Checkout.open({
-                                        checkoutUrl: 'https://checkout.dodopayments.com/BUY_LINK_ID' // Replace with your actual checkout URL
-                                    });
-                                }}
-                            >
-                                <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
-                                Get The Ebook
-                            </a>
+                            <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                                <a
+                                    href="https://checkout.dodopayments.com/buy/pdt_0NeETib6cXJc2tqQAn92k?quantity=1&redirect_url=https://www.howtobuildsaas.com%2Fsuccess"
+                                    className="btn-primary"
+                                    style={{ fontSize: '1.1rem', padding: '1.1rem 2.5rem' }}
+                                >
+                                    <svg width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" /></svg>
+                                    Get The Ebook
+                                </a>
 
-                            <p style={{
-                                marginTop: '1.25rem',
-                                fontSize: '0.85rem',
-                                color: 'var(--text-secondary)'
-                            }}>PDF + EPUB &nbsp;&nbsp; Instant download &nbsp;&nbsp; Read on any device</p>
+                                <p style={{
+                                    marginTop: '1.25rem',
+                                    fontSize: '0.85rem',
+                                    color: 'var(--text-secondary)'
+                                }}>PDF &nbsp;&nbsp; Instant download &nbsp;&nbsp; Read on any device</p>
+
+                                <GuaranteeBox />
+                            </div>
                         </div>
                     </div>
                 </section>
@@ -1626,7 +1992,7 @@
             const items = [
                 {
                     q: 'What format is the ebook?',
-                    a: 'You get a clean PDF and EPUB that works on any device. Read it on your computer, tablet, phone, or even print it out.',
+                    a: 'You get a clean PDF that works on any device. Read it on your computer, tablet, phone, or even print it out.',
                 },
                 {
                     q: 'Is this for beginners?',
@@ -1634,7 +2000,7 @@
                 },
                 {
                     q: 'How long is the ebook?',
-                    a: "200+ pages across 14 chapters. It's designed to be read in a few hours, but you'll keep coming back to reference specific frameworks as you build.",
+                    a: "150+ pages across 14 chapters. It's designed to be read in a few hours, but you'll keep coming back to reference specific frameworks as you build.",
                 },
                 {
                     q: 'Do I need to know how to code?',
