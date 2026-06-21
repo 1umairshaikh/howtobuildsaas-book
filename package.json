@@ -1,0 +1,9 @@
+{
+  "dependencies": {
+    "@babel/core": "^8.0.1",
+    "@babel/preset-react": "^8.0.1",
+    "@babel/standalone": "^8.0.2",
+    "jsdom": "^29.1.1",
+    "puppeteer": "^25.1.0"
+  }
+}

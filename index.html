@@ -21,7 +21,7 @@
     <!-- React 18 CDN -->
     <script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
     <script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone@7/babel.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/dodopayments-checkout@latest/dist/index.js"></script>
 
     <style>
@@ -976,6 +976,10 @@
             .cta-row {
                 justify-content: center;
             }
+
+            .hero-guarantee-wrap {
+                margin: 2.5rem auto 0 !important;
+            }
         }
 
         /* Hero Section */
@@ -1374,11 +1378,15 @@
                         <div className="hero-grid" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '4rem' }}>
                             {/* Text */}
                             <div className="hero-text" style={{ flex: 1 }}>
+                                <p className="hero-eyebrow" style={{ fontSize: '1.1rem', fontWeight: 700, letterSpacing: '0.05em', textTransform: 'uppercase', color: 'var(--primary)', marginBottom: '1rem' }}>
+                                    A Guide For First-Time Founders
+                                </p>
                                 <h1 className="hero-title">
-                                    A clear guide for <em className="serif-highlight">first-time founders</em> who want to <span className="highlight">avoid costly mistakes</span> and build SaaS products people <em className="serif-highlight">actually use</em>.
+                                    Avoid costly mistakes.<br />
+                                    <span style={{ color: 'var(--accent-dark)' }}>Build SaaS that actually works.</span>
                                 </h1>
                                 <p className="hero-subtitle">
-                                    Avoid the mistakes that quietly kill most SaaS products. Learn how real founders validate, position, and grow products that people actually need.
+                                    Stop guessing and hoping for the best. Learn how real founders validate, position, and grow products that customers actually need.
                                 </p>
 
                                 <div className="cta-row" style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
@@ -1390,6 +1398,11 @@
                                         Get The Ebook
                                     </a>
                                     <a href="#contents" className="btn-text">See What's Inside ↓</a>
+                                </div>
+
+                                {/* Guarantee below hero CTA */}
+                                <div style={{ maxWidth: '600px', margin: '2.5rem 0 0' }} className="hero-guarantee-wrap">
+                                    <GuaranteeBox />
                                 </div>
                             </div>
 
@@ -1415,11 +1428,6 @@
                                     />
                                 </div>
                             </div>
-                        </div>
-
-                        {/* Guarantee below hero */}
-                        <div style={{ maxWidth: '600px', margin: '3rem auto 0' }}>
-                            <GuaranteeBox />
                         </div>
                     </div>
                 </section>
