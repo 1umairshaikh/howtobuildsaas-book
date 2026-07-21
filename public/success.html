@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Successful — The SaaS Secrets Nobody Tells You</title>
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content="Your purchase was successful. Check your email for the download link." />
+    <link rel="canonical" href="https://www.howtobuildsaas.com/success" />
+
+    <!-- Google Fonts -->
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --accent: #2563eb;
+            --dark: #0f172a;
+            --dark-card: #1e293b;
+            --text: #1f2937;
+            --text-secondary: #64748b;
+            --bg: #ffffff;
+            --bg-soft: #f8fafc;
+            --border: #e2e8f0;
+        }
+
+        body.dark-mode {
+            --dark: #f8fafc;
+            --dark-card: #0f172a;
+            --text: #f1f5f9;
+            --text-secondary: #94a3b8;
+            --bg: #020617;
+            --bg-soft: #0f172a;
+            --border: #1e293b;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            color: var(--text);
+            background: var(--bg);
+            line-height: 1.7;
+            -webkit-font-smoothing: antialiased;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .success-icon {
+            width: 90px;
+            height: 90px;
+            background: rgba(34, 197, 94, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            color: #22c55e;
+            box-shadow: 0 0 30px rgba(34, 197, 94, 0.2);
+            animation: pulse 2s infinite ease-in-out;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.4); }
+            70% { box-shadow: 0 0 0 20px rgba(34, 197, 94, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+        }
+
+        h1 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid var(--border);
+            padding: 2.5rem 2rem;
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.05);
+        }
+
+        body.dark-mode .card {
+            background: rgba(30, 41, 59, 0.6);
+            box-shadow: 0 20px 40px -10px rgba(0,0,0,0.3);
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p:last-child {
+            margin-bottom: 0;
+            font-weight: 500;
+            color: var(--text);
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            background: linear-gradient(135deg, #2563eb 0%, #1e40af 100%);
+            color: white;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 1.1rem 2.4rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(37, 99, 235, 0.4), inset 0 2px 4px rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+    <script>
+        // Check for saved theme from index.html
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Check payment status from URL parameters
+        document.addEventListener('DOMContentLoaded', () => {
+            const params = new URLSearchParams(window.location.search);
+            const status = params.get('status');
+            
+            const icon = document.querySelector('.success-icon');
+            const title = document.querySelector('h1');
+            const card = document.querySelector('.card');
+            const btn = document.querySelector('.btn-primary');
+
+            if (status === 'processing') {
+                title.innerText = 'Payment Processing...';
+                document.title = 'Payment Processing — The SaaS Secrets Nobody Tells You';
+                
+                icon.innerHTML = '<svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round" class="spinner"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>';
+                icon.style.color = '#3b82f6';
+                icon.style.background = 'rgba(59, 130, 246, 0.1)';
+                icon.style.boxShadow = '0 0 30px rgba(59, 130, 246, 0.2)';
+                
+                // Add a spin animation for processing
+                const style = document.createElement('style');
+                style.innerHTML = '@keyframes spin { 100% { transform: rotate(360deg); } } .spinner { animation: spin 1.5s linear infinite; }';
+                document.head.appendChild(style);
+                
+                card.innerHTML = '<p>Your payment is currently processing.</p><p>This usually takes just a moment. Once confirmed, your ebook will be sent directly to your email.</p>';
+                
+                btn.innerText = 'Return Home';
+            } 
+            else if (status === 'dropped' || status === 'canceled') {
+                title.innerText = 'Checkout Canceled';
+                document.title = 'Checkout Canceled — The SaaS Secrets Nobody Tells You';
+                
+                icon.innerHTML = '<svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><path d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>';
+                icon.style.color = '#64748b';
+                icon.style.background = 'rgba(100, 116, 139, 0.1)';
+                icon.style.boxShadow = '0 0 30px rgba(100, 116, 139, 0.2)';
+                icon.style.animation = 'none';
+                
+                card.innerHTML = '<p>You have canceled the checkout process.</p><p>Your card was not charged. Whenever you are ready, you can try again.</p>';
+                
+                btn.innerText = 'Return to Ebook';
+                btn.style.background = 'linear-gradient(135deg, #475569 0%, #334155 100%)';
+                btn.style.boxShadow = '0 4px 15px rgba(71, 85, 105, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2)';
+            }
+            else if (status === 'failed') {
+                title.innerText = 'Payment Failed';
+                document.title = 'Payment Failed — The SaaS Secrets Nobody Tells You';
+                
+                icon.innerHTML = '<svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="15" y1="9" x2="9" y2="15"></line><line x1="9" y1="9" x2="15" y2="15"></line></svg>';
+                icon.style.color = '#ef4444';
+                icon.style.background = 'rgba(239, 68, 68, 0.1)';
+                icon.style.boxShadow = '0 0 30px rgba(239, 68, 68, 0.2)';
+                icon.style.animation = 'none';
+                
+                card.innerHTML = '<p>Oops! Something went wrong with your transaction.</p><p>Your payment was not completed. Please try again or use a different payment method.</p>';
+                
+                btn.innerText = 'Try Again';
+                btn.style.background = 'linear-gradient(135deg, #ef4444 0%, #b91c1c 100%)';
+                btn.style.boxShadow = '0 4px 15px rgba(239, 68, 68, 0.3), inset 0 2px 4px rgba(255, 255, 255, 0.2)';
+            }
+            // By default, if it's 'succeeded', 'active', or no status, it remains the original Success page!
+        });
+    </script>
+
+    <div class="container">
+        <div class="success-icon">
+            <svg width="48" height="48" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M20 6L9 17l-5-5" />
+            </svg>
+        </div>
+        
+        <h1>You're All Set!</h1>
+        
+        <div class="card">
+            <p>Thank you for your purchase. Your copy of <strong>The SaaS Secrets Nobody Tells You</strong> has been successfully sent to your email.</p>
+            <p>Please check your inbox (and your spam folder, just in case) for the download link.</p>
+        </div>
+
+        <a href="/" class="btn-primary">
+            Return Home
+        </a>
+    </div>
+</body>
+</html>

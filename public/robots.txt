@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+Disallow: /success
+Disallow: /success.html
+
+Sitemap: https://www.howtobuildsaas.com/sitemap.xml
